@@ -1,0 +1,63 @@
+html, body {
+    width: 100%;
+}
+
+body {
+    --media-width: 50%;
+    position: relative;
+}
+
+.left {
+    flex: 0 0 var(--media-width);
+    min-width: 0;
+}
+
+.right {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.resizer {
+    position: absolute;
+    inset-block: 0;
+    left: var(--media-width);
+    transform: translateX(-50%);
+    width: 24px;
+    cursor: ew-resize;
+    touch-action: none;
+    user-select: none;
+    background: linear-gradient(to right, transparent calc(50% - 1px), #ccc calc(50% - 1px), #ccc calc(50% + 1px), transparent calc(50% + 1px));
+}
+
+.resizer:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -4px;
+}
+
+@media (orientation: portrait) {
+    html, body {
+        display: block;
+        height: auto;
+        overflow: visible;
+        background-color: #131313;
+    }
+
+    .left, .right {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .left {
+        padding-bottom: 0;
+    }
+
+    .left > :last-child {
+        margin-bottom: 0;
+    }
+
+    .resizer {
+        display: none;
+    }
+}

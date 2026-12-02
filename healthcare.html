@@ -76,28 +76,14 @@
             font-family: 'KoreanFont', sans-serif;
         }
 
-        /* 드래그 가능한 구분선 */
-        .resizer {
-            width: 5px;
-            cursor: ew-resize;
-            background-color: #ccc;
-            position: absolute;
-            height: 100%;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        /* 구분선 드래그 중 스타일 */
-        .resizer:active {
-            background-color: #aaa;
-        }
 
     </style>
+    <link rel="stylesheet" href="project-split.css">
+    <script src="project-split.js" defer></script>
 </head>
 <body>
     <!-- 왼쪽 섹션 -->
-    <div class="left">
+    <div class="left" id="project-media">
         <video src="book-3d.mp4" autoplay muted loop></video>
         <video src="spread1.mp4" autoplay muted loop></video>
         <img src="1.jpeg" alt="Image 1">
@@ -115,7 +101,7 @@
     </div>
 
     <!-- 드래그 가능한 구분선 -->
-    <div class="resizer"></div>
+    <div class="resizer" role="separator" tabindex="0" aria-label="Media panel width" aria-orientation="vertical" aria-controls="project-media" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50"></div>
 
     <!-- 오른쪽 섹션 -->
     <div class="right">
@@ -127,23 +113,5 @@
         In 2024, a medical strike in South Korea brought the conflict between the government and the medical profession to the forefront. The government announced an increase in medical school enrollment to address the shortage of essential and rural healthcare services, but the medical community reacted by taking collective action. Inflammatory slogans such as “Stop Medicine, Change the World” and statements by some doctors that “the government cannot defeat doctors” sparked social controversy, and the government eventually withdrew the administrative penalties. The fact that the overriding value of people's lives and safety was sacrificed in favor of policy interests and group interests raises deep questions. Reflecting on the impact of this incident on the healthcare system and society, I explored it as a member of society and a designer, and compiled the results into a poster and a book.</p>
     </div>
 
-    <script>
-        const resizer = document.querySelector('.resizer');
-        const left = document.querySelector('.left');
-        const right = document.querySelector('.right');
-        let isDragging = false;
-
-        // 마우스 클릭 시작
-        resizer.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            document.body.style.cursor = 'ew-resize';
-            document.addEventListener('mousemove', onMouseMove);
-            document.addEventListener('mouseup', onMouseUp);
-        });
-
-        // 마우스 움직임에 따른 비율 조정
-        function onMouseMove(e) {
-            if (!isDragging) return;
-
-            // 화면의 너비와 마우스 위치 계산
-            const containerWidth 
+</body>
+</html>

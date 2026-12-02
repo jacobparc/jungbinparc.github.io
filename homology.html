@@ -76,28 +76,14 @@
             font-family: 'KoreanFont', sans-serif;
         }
 
-        /* 드래그 가능한 구분선 */
-        .resizer {
-            width: 5px;
-            cursor: ew-resize;
-            background-color: #ccc;
-            position: absolute;
-            height: 100%;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        /* 구분선 드래그 중 스타일 */
-        .resizer:active {
-            background-color: #aaa;
-        }
 
     </style>
+    <link rel="stylesheet" href="project-split.css">
+    <script src="project-split.js" defer></script>
 </head>
 <body>
     <!-- 왼쪽 섹션 -->
-    <div class="left">
+    <div class="left" id="project-media">
         <img src="homology.jpg" alt="Image 1">
         <img src="homology2.jpg" alt="Image 1">
         <img src="homology3.jpg" alt="Image 1">
@@ -106,7 +92,7 @@
     </div>
 
     <!-- 드래그 가능한 구분선 -->
-    <div class="resizer"></div>
+    <div class="resizer" role="separator" tabindex="0" aria-label="Media panel width" aria-orientation="vertical" aria-controls="project-media" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50"></div>
 
     <!-- 오른쪽 섹션 -->
     <div class="right">
@@ -123,23 +109,5 @@
         Having formed a personal foundation for the medium of photography in their respective worlds, the new members of HIPS form a homology, the same structure that manifests itself in two different dimensions, at the level of the desire for photography. In this baby exhibition, the artists discover traces of this homology inherent in each of them, groping for their roots and planting them firmly in the exhibition space. The process of reproducing the observed object in a certain format through photography, like a record of evolution, preserves a specific moment and retains its meaning. The artists use photography as a medium to understand the object, explore its changes and development, and in doing so, connect the past and present and visually reconstruct the roots of their work.</p>
     </div>
 
-    <script>
-        const resizer = document.querySelector('.resizer');
-        const left = document.querySelector('.left');
-        const right = document.querySelector('.right');
-        let isDragging = false;
-
-        // 마우스 클릭 시작
-        resizer.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            document.body.style.cursor = 'ew-resize';
-            document.addEventListener('mousemove', onMouseMove);
-            document.addEventListener('mouseup', onMouseUp);
-        });
-
-        // 마우스 움직임에 따른 비율 조정
-        function onMouseMove(e) {
-            if (!isDragging) return;
-
-            // 화면의 너비와 마우스 위치 계산
-            const containerWidth 
+</body>
+</html>

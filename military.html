@@ -76,28 +76,14 @@
             font-family: 'KoreanFont', sans-serif;
         }
 
-        /* 드래그 가능한 구분선 */
-        .resizer {
-            width: 5px;
-            cursor: ew-resize;
-            background-color: #ccc;
-            position: absolute;
-            height: 100%;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        /* 구분선 드래그 중 스타일 */
-        .resizer:active {
-            background-color: #aaa;
-        }
 
     </style>
+    <link rel="stylesheet" href="project-split.css">
+    <script src="project-split.js" defer></script>
 </head>
 <body>
     <!-- 왼쪽 섹션 -->
-    <div class="left">
+    <div class="left" id="project-media">
         <img src="m1.png" alt="Image 1">
         <img src="m2.png" alt="Image 2">
         <img src="m3.png" alt="Image 3">
@@ -107,7 +93,7 @@
     </div>
 
     <!-- 드래그 가능한 구분선 -->
-    <div class="resizer"></div>
+    <div class="resizer" role="separator" tabindex="0" aria-label="Media panel width" aria-orientation="vertical" aria-controls="project-media" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50"></div>
 
     <!-- 오른쪽 섹션 -->
     <div class="right">
@@ -119,23 +105,5 @@
         «ROFAF Incident and Accident Archive» sheds light on incidents and accidents within the ROK Armed Forces and the absurdities they reveal. It aims to document issues that have been concealed and distorted in the closed environment of the military and to raise awareness of structural problems in the military. More than just an archive of incidents, it exposes violence, human rights violations, and indifference to them within the military. We hope that the stories of victims of violence, injustice, and oppression that have been ignored will inspire our society to confront the oppression and injustice that occurs in the space of the military and to seek solutions.</p>
     </div>
 
-    <script>
-        const resizer = document.querySelector('.resizer');
-        const left = document.querySelector('.left');
-        const right = document.querySelector('.right');
-        let isDragging = false;
-
-        // 마우스 클릭 시작
-        resizer.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            document.body.style.cursor = 'ew-resize';
-            document.addEventListener('mousemove', onMouseMove);
-            document.addEventListener('mouseup', onMouseUp);
-        });
-
-        // 마우스 움직임에 따른 비율 조정
-        function onMouseMove(e) {
-            if (!isDragging) return;
-
-            // 화면의 너비와 마우스 위치 계산
-            const containerWidth 
+</body>
+</html>

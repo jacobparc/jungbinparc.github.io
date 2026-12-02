@@ -76,28 +76,14 @@
             font-family: 'KoreanFont', sans-serif;
         }
 
-        /* 드래그 가능한 구분선 */
-        .resizer {
-            width: 5px;
-            cursor: ew-resize;
-            background-color: #ccc;
-            position: absolute;
-            height: 100%;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        /* 구분선 드래그 중 스타일 */
-        .resizer:active {
-            background-color: #aaa;
-        }
 
     </style>
+    <link rel="stylesheet" href="project-split.css">
+    <script src="project-split.js" defer></script>
 </head>
 <body>
     <!-- 왼쪽 섹션 -->
-    <div class="left">
+    <div class="left" id="project-media">
         <img src="barefoot-held-poster.png" alt="두 손으로 들고 있는 공연 «나 지금 맨발이야» 포스터">
         <img src="barefoot1.png" alt="Image 1">
         <img src="barefoot2.png" alt="Image 1">
@@ -105,7 +91,7 @@
     </div>
 
     <!-- 드래그 가능한 구분선 -->
-    <div class="resizer"></div>
+    <div class="resizer" role="separator" tabindex="0" aria-label="Media panel width" aria-orientation="vertical" aria-controls="project-media" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50"></div>
 
     <!-- 오른쪽 섹션 -->
     <div class="right">
@@ -133,23 +119,5 @@
         «I'm Barefoot Right Now» is a performance that explores the dulled senses of people living in an age of information overload. It seeks to revive the senses that have gradually become numb as we react swiftly to a constant barrage of stimuli. Through the sensations of the “feet”—which are confined inside shoes all day long—the performance offers a fresh perspective on our surroundings and brings that experience to the stage, creating a roadmap for people to rediscover their forgotten senses.</p>
     </div>
 
-    <script>
-        const resizer = document.querySelector('.resizer');
-        const left = document.querySelector('.left');
-        const right = document.querySelector('.right');
-        let isDragging = false;
-
-        // 마우스 클릭 시작
-        resizer.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            document.body.style.cursor = 'ew-resize';
-            document.addEventListener('mousemove', onMouseMove);
-            document.addEventListener('mouseup', onMouseUp);
-        });
-
-        // 마우스 움직임에 따른 비율 조정
-        function onMouseMove(e) {
-            if (!isDragging) return;
-
-            // 화면의 너비와 마우스 위치 계산
-            const containerWidth 
+</body>
+</html>
